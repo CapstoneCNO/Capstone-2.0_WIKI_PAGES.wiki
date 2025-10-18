@@ -66,24 +66,24 @@
 
 * All image and result data must be encrypted at rest and in transit, complying with HIPAA and PIPEDA standards.
 
-The system interface must remain responsive (< 200 ms UI latency) while navigating large images.
+* The system interface must remain responsive (< 200 ms UI latency) while navigating large images.
 
-95% of segmentation and export operations must complete within 60 seconds.
+* 95% of segmentation and export operations must complete within 60 seconds.
 
-The system must allow error recovery and resume interrupted batch processing without reloading all files.
+* The system must allow error recovery and resume interrupted batch processing without reloading all files.
 
-The system must be compatible with Windows 10+ and recommended for 8 GB RAM or higher.
+* The system must be compatible with Windows 10+ and recommended for 8 GB RAM or higher.
 
-The user interface must support at least English and French.
+* The user interface must support at least English and French.
 
-The system must maintain consistent plaque numbering and area computation across sessions with 100% reproducibility.
+* The system must maintain consistent plaque numbering and area computation across sessions with 100% reproducibility.
 
-The system must log all operations (load, segmentat error recovery and resume interrupted batch processing without reloading all files.
+* The system must log all operations (load, segmentat error recovery and resume interrupted batch processing without reloading all files.
 
-The system must be compatible with Windows 10+ and recommended for 8 GB RAM or higher.
+* The system must be compatible with Windows 10+ and recommended for 8 GB RAM or higher.
 
-The user interface must support at least English and French.
+* The user interface must support at least English and French.
 
-The system must maintain consistent plaque numbering and area computation across sessions with 100% reproducibility.
+* The system must maintain consistent plaque numbering and area computation across sessions with 100% reproducibility.
 
-The system must log all operations (load, segmentation, edit, export) for audit or reproducibility purposes.
+* The system must log all operations (load, segmentation, edit, export) for audit or reproducibility purposes.
