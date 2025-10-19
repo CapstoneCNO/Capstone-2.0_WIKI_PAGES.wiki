@@ -1,19 +1,19 @@
 ## Member: Carolina González
 |       Week      |     Hours       |   Contributons  |
 |-----------------|-----------------|-----------------|
-| (Mid January)  1        |  4              |   Meetings with potential clients              |
-|        2        |  5               |   Research and preparation for interview with client            |
-|        3        |  5              | Research LLaVa and multimodal models, explore Open-KBP dataset, prepare for next meeting with client |
-|        4        |  6              | Review relevant LVM models, explore LLaVa applications with Open-KBP data |
-|        5        |  6              |Review prompting techniques |
-|        6        |   4             |Attempting to fine-tune LLaVa on Open-KBP data                 |
-|        7        |   3              |Review literature on deep learning solutions                 |
-|        8        |  12             | Recreate 3D U-Net architecture and train model, got pretty accurate results before running out of GPU    |       
-|        9        |  10              | Testing frontend and bakcned frameworks with pytorch models+first low fidelity prototype, 1 view              |
-|        10       |  7               |  Added views to the low fidelity prototype on Figma               |
-|        11       |  10              | Setup Frontend, tried backend, integrated model though                |
-|(1st week of April)   12       |  20             |Refining UI, Connecting Backend to Frontend, Integrating workflow into PoC,adding intent model, Documentation, Presentation                 |
-| Total | 92 | |
+| (3rd week of September)  1        |  2              |   Meetings with Dr.Mireille lab, re-align project             |
+|        2        |  1               |   Prepare for requirements gathering session          |
+|        3        |  5              | Requiremnets session + WIKI update |
+|        4        |       8        | Figma MOCKUP |
+|        5        |                | |
+|        6        |               |         |
+|        7        |                |            |
+|        8        |               |    |       
+|        9        |                |            |
+|        10       |                 |             |
+|        11       |                |             |
+|(Last Week of November)   12       |               |        |
+| Total |  | |
 
 ----------------------------------------------------------------------------------
 ## Member: Nicholas Beaulieu
