@@ -1,7 +1,7 @@
 ## Member: Carolina González
 |       Week      |     Hours       |   Contributons  |
 |-----------------|-----------------|-----------------|
-| 1 (3rd week of September)  1        |  TA meeting                        |
+| 1 (3rd week of September)|  1        |  TA meeting                        |
 |        2        |  3              |   Meetings with Dr.Mireille lab, re-align project   + TA meeting         |
 |        3        |  1               |   Prepare for requirements gathering session          |
 |        4        |  5              | Requiremnets session + WIKI update |
