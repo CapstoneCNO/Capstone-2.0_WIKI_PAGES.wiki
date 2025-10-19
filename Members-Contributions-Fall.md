@@ -19,8 +19,6 @@
 ## Member: Nicholas Beaulieu
 |       Week      |     Hours       |   Contributons  |
 |-----------------|-----------------|-----------------|
-|       Week      |     Hours       |   Contributons  |
-|-----------------|-----------------|-----------------|
 | 1 (2nd week of September)|       |                        |
 |        2        |                |          |
 |        3        |                 |         |
