@@ -6,7 +6,7 @@
 |        3        |  1               |   Prepare for requirements gathering session          |
 |        4        |  5              | Requiremnets session + WIKI update |
 |        5        |       8        | Figma MOCKUP |
-|        6        |       10         | Environment setup + forntend implementation|
+|        6        |       10         | Environment setup + frontend implementation|
 |        7        |               |         |
 |        8        |                |            |
 |        9        |               |    |       
