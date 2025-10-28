@@ -6,7 +6,7 @@
 |        3        |  1               |   Prepare for requirements gathering session          |
 |        4        |  5              | Requiremnets session + WIKI update |
 |        5        |       8        | Figma MOCKUP |
-|        6        |       20         | Environment setup + frontend implementation|
+|        6        |       20         | Environment setup + frontend implementation+ TA meeting|
 |        7        |       20      |  Mask adjustment custom editor + Model connection       |
 |        8        |                |            |
 |        9        |               |    |       
