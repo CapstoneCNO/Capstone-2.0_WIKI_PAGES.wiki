@@ -19,14 +19,14 @@
 ## Member: Nicholas Beaulieu
 |       Week      |     Hours       |   Contributons  |
 |-----------------|-----------------|-----------------|
-| 1 (2nd week of September)|       |                        |
-|        2        |                |          |
-|        3        |                 |         |
-|        4        |             |   |
-|        5        |           | |
-|        6        |                | |
-|        7        |               |         |
-|        8        |                |            |
+| 1 (2nd week of September)| 1      | TA meeting                       |
+|        2        | 3               | Meetings with Dr.Mireille lab, re-align project   + TA meeting         |
+|        3        | 1                | Prepare for requirements gathering session        |
+|        4        | 2            | Requiremnets session   |
+|        5        | 5          | Research prov-gigapath model architecture for new data |
+|        6        | 10                | Create working environment model, data preprocessing, train model |
+|        7        | 20              | Data preprocessing, train model, training stats tracking       |
+|        8        | 25               | hyperparameter tuning using grid search, training model, preparing for presentation           |
 |        9        |               |    |       
 |        10        |                |            |
 |        11 (Last Week of November)     |                 |             |
