@@ -24,9 +24,9 @@
 |        3        | 1                | Prepare for requirements gathering session        |
 |        4        | 2            | Requiremnets session   |
 |        5        | 5          | Research prov-gigapath model architecture for new data |
-|        6        | 10                | Create working environment model, data preprocessing, train model |
-|        7        | 20              | Data preprocessing, train model, training stats tracking       |
-|        8        | 25               | hyperparameter tuning using grid search, training model, preparing for presentation           |
+|        6        | 10                | Create working environment model, data preprocessing |
+|        7        | 20              | Fix environment, data preprocessing, train model, training stats tracking       |
+|        8        | 20               | hyperparameter tuning using grid search, training model, preparing for presentation           |
 |        9        |               |    |       
 |        10        |                |            |
 |        11 (Last Week of November)     |                 |             |
