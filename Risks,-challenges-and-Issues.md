@@ -9,7 +9,6 @@ The solution was to rename your Electron files from .js to .cjs, and update your
 Once you did that and ran npm run dev, Electron started properly. It loaded your React app inside an Electron window, ran the preload script, and exposed window.electron.saveProject() to the renderer process. That means your automatic save feature now works as intended — available only when the app is running through Electron, not in a regular browser.
 In short:
 
-
 The browser version couldn’t access the file system, so the Electron API wasn’t available.
 
 The “require” error happened because of a mismatch between ES modules and CommonJS.
@@ -19,5 +18,19 @@ Renaming the Electron files to .cjs and updating the package.json fixed everythi
 Now, when you run npm run dev, both Vite and Electron start together, the bridge loads, and auto-save works perfectly.
 
 
+# MODEL
 
+### Google Colab Resource Limitations
+  Google Colab, even with a Pro account, has limitations on the amount of compute resources available per month. This caused a blockage in our process, requiring us to adjust and explore alternative solutions.
 
+### Environment for prov-gigapath
+  The flash-attn wheels used in this project were compiled for a different cuda version than what was available to us on Google Colab. Compiling flash-attn is the alternative solution, but takes several hours and consumes all your Google Colab compute units. The solution is to find compiled wheels made for your cuda, python, and torch versions, it also has to match with some flags set in the environment. Finding a repo with the right release to install for our environment took a long time.
+
+### Addressing the Image Resolution Issue
+  To get the best results on such large images, we split the images into smaller tiles. We realized later in the process of improving the model that we used the wrong resolution for the tiles (2x scaled), making the model struggle to adapt.
+
+### Stats provided by model training code not enough info
+  The training code periodically (every 10 training epochs) outputs stats like training loss, validation loss, F1, mIoU and Accuracy. But there was no way to easily compare results or track progress, so we added stats tracking graphs.
+
+### Hyperparameter grid search
+  Since training already takes a long time, grid search takes a very long time. To address this, we try to use as few combinations of parameters as possible while still learning as much as possible. We used fewer combinations, but ran the grid search with new values multiple times to move towards better hyperparameters.
