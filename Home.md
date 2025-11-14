@@ -1,14 +1,14 @@
 # SEG 4910 - GROUP 3
 ## Team members
-### Name: Alejandra Carolina González González - PROJECT MANAGER 
+### Name: Alejandra Carolina González González - PROJECT MANAGER (FULL STACK DEVELOPER)
 ID: 300262719
 Email: [agonz024@uottawa.ca](mailto:agonz024@uottawa.ca)
 
-### Name: Nicholas Beaulieu - QA MANAGER 
+### Name: Nicholas Beaulieu - MODEL DEVELOPMENT
 ID: 300234643
 Email: [nbeau066@uottawa.ca](mailto:nbeau066@uottawa.ca)
 
-### Name: Omar Ouadouha - LEAD DEVELOPER
+### Name: Omar Ouadouha - QA MANAGER 
 ID: 300263227
 Email: [oouad032@uottawa.ca](mailto:oouad032@uottawa.ca)
 
