@@ -9,7 +9,7 @@
 |        6        |       20         | Environment setup + frontend implementation+ TA meeting|
 |        7        |       28      |  Mask adjustment custom editor + Model connection + Integration testing and Github ACtions      |
 |        8        |       4        | Connecting flask backend with Google Colab + Uploading images through the local frontend            |
-|        9        |       14        | Adapting training notebook to minimum viable to segment new images + downloading masks from the cloud to the local app (following animal structure) + mapping slides and masks to display automatically after segemnattion |       
+|        9        |       15        | Adapting training notebook to minimum viable to segment new images + downloading masks from the cloud to the local app (following animal structure) + mapping slides and masks to display automatically after segmentation + DEMO with client and collaborators|       
 |        10        |                |            |
 |        11 (Last Week of November)     |                 |             |
 |               |                |             |
