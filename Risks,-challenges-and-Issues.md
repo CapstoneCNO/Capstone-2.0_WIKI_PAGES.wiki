@@ -17,6 +17,45 @@ Renaming the Electron files to .cjs and updating the package.json fixed everythi
 
 Now, when you run npm run dev, both Vite and Electron start together, the bridge loads, and auto-save works perfectly.
 
+# Backend
+## Errors because local Flask, ngrok, and Colab were not aligned.
+### Issue 
+ngrok was running locally AND in Colab, causing a conflict:
+
+“endpoint already online”
+This broke requests.
+
+The local app.py forwarded segmentation to a dead/old ngrok URL, so Colab never received the /api/segment request.
+
+Uploads worked but Colab printed nothing because the upload endpoint existed locally, not in Colab.
+
+Electron app tried:
+
+POST http://localhost:5000/api/segment → Flask → DEAD ngrok URL → 502
+
+File paths had backslashes (Animal A\file) which caused mismatches.
+
+### Solution
+Synchronizing the three components:
+
+Run ngrok ONLY on Colab, never locally.
+→ Gives you one live URL.
+
+Update app.py every time with the new ngrok URL.
+
+COLAB_BASE_URL = "https://xxxx.ngrok-free.app"
+
+Run local app.py so it forwards to Colab correctly.
+
+Electron uploads correctly, because:
+Electron → local Flask → Colab /api/upload.
+
+Segmentation now works because:
+Electron → local Flask /api/segment
+→ local Flask → Colab /api/segment
+→ Colab returns a valid JSON → Electron updates UI.
+
+Folder names and filenames were normalized to prevent path errors.
 
 # MODEL
 
