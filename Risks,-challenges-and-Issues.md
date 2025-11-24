@@ -18,6 +18,70 @@ Renaming the Electron files to .cjs and updating the package.json fixed everythi
 Now, when you run npm run dev, both Vite and Electron start together, the bridge loads, and auto-save works perfectly.
 
 # Backend
+## Remote Access to Local Flask Backend
+### Overview
+
+Google Colab cannot access a Flask API running on your local machine because localhost is not publicly reachable. To enable communication between Colab and your local backend, a secure public tunnel must be created.
+
+### Problem
+
+Flask runs on http://127.0.0.1:5000 (local only).
+
+Google Colab runs in the cloud and cannot reach localhost.
+
+Direct API calls from Colab to the local backend fail.
+
+### Solution: Use ngrok
+
+ngrok exposes your local Flask API through a public HTTPS URL, allowing external services (like Google Colab or Electron) to access it.
+
+### Steps
+
+Start Flask:
+
+python app.py
+
+
+Flask now listens on localhost:5000.
+
+Start ngrok in a separate terminal:
+
+ngrok http 5000
+
+
+ngrok generates a public URL:
+
+https://xxxx.ngrok-free.dev  →  http://localhost:5000
+
+
+Use this URL in Colab:
+
+requests.get("https://xxxx.ngrok-free.dev/api/hello")
+
+How It Works (Logic Flow)
+Google Colab
+    ↓  HTTPS request
+ngrok public URL
+    ↓  forwarded HTTP request
+Local Flask server @ localhost:5000
+    ↓  JSON response
+ngrok → Colab
+
+
+ngrok acts as a reverse proxy and secure tunnel.
+
+Colab successfully receives responses from the local Flask endpoints.
+
+Result
+
+Endpoint:
+
+@app.route("/api/hello")
+def hello():
+    return jsonify(message="Hello Colab - from local Flask!")
+
+is now reachable directly from Google Colab through the ngrok URL.
+
 ## Errors because local Flask, ngrok, and Colab were not aligned.
 ### Issue 
 ngrok was running locally AND in Colab, causing a conflict:
