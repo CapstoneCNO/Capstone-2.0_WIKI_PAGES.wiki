@@ -72,7 +72,7 @@ ngrok acts as a reverse proxy and secure tunnel.
 
 Colab successfully receives responses from the local Flask endpoints.
 
-Result
+### Result
 
 Endpoint:
 
