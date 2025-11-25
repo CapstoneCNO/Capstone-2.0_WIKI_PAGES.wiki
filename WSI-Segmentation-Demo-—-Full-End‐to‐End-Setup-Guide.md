@@ -49,8 +49,8 @@ WARNING: numpy was previously imported...
 You must restart the runtime.
 ```
 
-✔ Click **Restart Runtime**  
-✔ Re-run installation.
+* Click **Restart Runtime**  
+* Re-run installation.
 
 ## 4. Install libvips
 
