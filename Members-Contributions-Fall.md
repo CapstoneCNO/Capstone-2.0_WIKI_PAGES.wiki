@@ -27,9 +27,9 @@
 |        6        | 10                | Create working environment model, data preprocessing |
 |        7        | 20              | Fix environment, data preprocessing, train model, training stats tracking       |
 |        8        | 20               | hyperparameter tuning using grid search, training model, preparing for presentation           |
-|        9        |               |    |       
-|        10        |                |            |
-|        11 (Last Week of November)     |                 |             |
+|        9        | 2              | planning and meetings   |       
+|        10       | 7               | Adapting the new model pipeline (v2.0), implement mlflow to track training experiments and runs           |
+|        11 (Last Week of November)     | 14                | Fix bug causing inflated Dice and mIoU scores, attempted and rejected adding dropout layers, prepare documentation and update project tracking            |
 |               |                |             |
 | Total |  | |
 
