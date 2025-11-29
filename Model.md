@@ -2,7 +2,7 @@
 
 ## Prov-GigaPath_HRSeg: High-Resolution Whole Slide Image Segmentation
 
-This document provides a comprehensive overview of the machine learning model architecture used in the **AI-Driven Atherosclerosis Plaque Segmentation** project. 
+This document provides a comprehensive overview of the machine learning model architecture used in the AI-Driven Plaque Segmentation project. 
 
 ---
 
