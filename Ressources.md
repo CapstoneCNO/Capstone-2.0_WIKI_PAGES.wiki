@@ -25,11 +25,14 @@ A. Babier, B. Zhang, R. Mahmood, K.L. Moore, T.G. Purdie, A.L. McNiven, T.C.Y. C
 [NOTION](https://www.notion.so/2946b2d5ede58046939fd44b5337930c?v=2946b2d5ede58013a9bb000c36585e2b)
 
 ## MODEL
-[Prov-GigaPath](https://github.com/prov-gigapath/prov-gigapath)
+[Prov-GigaPath](https://github.com/prov-gigapath/prov-gigapath) 
+
 H. Xu, S. Usuyama, J. Bagber, S. Zhang, R. Rao, T. Naumann, C. Wong, Z. Gero, J. González, Y. Gu, Y. Xu, M. Wei, W. Wang, S. Ma, F. Wei, J. Yang, C. Li, J. Gao, J. Rosemon, N. Oren, H. Poon, "[A whole-slide foundation model for digital pathology from real-world data](https://www.nature.com/articles/s41586-024-07441-w)," Nature, Vol. 630, pp. 181-188, 2024.
 
-[DINOv2](https://github.com/facebookresearch/dinov2)
+[DINOv2](https://github.com/facebookresearch/dinov2) 
+
 M. Oquab, T. Darcet, T. Moutakanni, H. Vo, M. Szafraniec, V. Khalidov, P. Fernandez, D. Haziza, F. Massa, A. El-Nouby, M. Assran, N. Ballas, W. Galuba, R. Howes, P. Huang, S. Li, I. Misra, M. Rabbat, V. Sharma, G. Synnaeve, H. Xu, H. Jégou, J. Mairal, P. Labatut, A. Joulin, P. Bojanowski, "[DINOv2: Learning Robust Visual Features without Supervision](https://arxiv.org/abs/2304.07193)," arXiv preprint arXiv:2304.07193, 2023.
 
 [FiLM: Visual Reasoning with a General Conditioning Layer](https://arxiv.org/abs/1709.07871) 
+
 E. Perez, F. Strub, H. de Vries, V. Dumoulin, A. Courville, "[FiLM: Visual Reasoning with a General Conditioning Layer](https://arxiv.org/abs/1709.07871)," Proceedings of the AAAI Conference on Artificial Intelligence, Vol. 32, No. 1, 2018.
