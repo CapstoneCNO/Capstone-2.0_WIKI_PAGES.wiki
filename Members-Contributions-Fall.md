@@ -4,7 +4,7 @@
 | 1 (2nd week of September)|  1        |  TA meeting                        |
 |        2        |  3              |   Meetings with Dr.Mireille lab, re-align project   + TA meeting         |
 |        3        |  1               |   Prepare for requirements gathering session          |
-|        4        |  5              | Requiremnets session + WIKI update |
+|        4        |  5              | Requirements session + WIKI update |
 |        5        |       8        | Figma MOCKUP |
 |        6        |       20         | Environment setup + frontend implementation+ TA meeting|
 |        7        |       28      |  Mask adjustment custom editor + Model connection + Integration testing and Github ACtions      |
@@ -22,7 +22,7 @@
 | 1 (2nd week of September)| 1      | TA meeting                       |
 |        2        | 3               | Meetings with Dr.Mireille lab, re-align project   + TA meeting         |
 |        3        | 1                | Prepare for requirements gathering session        |
-|        4        | 2            | Requiremnets session   |
+|        4        | 2            | Requirements session   |
 |        5        | 5          | Research prov-gigapath model architecture for new data |
 |        6        | 10                | Create working environment model, data preprocessing |
 |        7        | 20              | Fix environment, data preprocessing, train model, training stats tracking       |
@@ -38,17 +38,17 @@
 ## Member: Omar Ouadouha
 |       Week      |     Hours       |   Contributons  |
 |-----------------|-----------------|-----------------|
-| 1 (2nd week of September)|       |                        |
-|        2        |                |          |
-|        3        |                 |         |
-|        4        |             |   |
-|        5        |           | |
-|        6        |                | |
-|        7        |               |         |
-|        8        |                |            |
-|        9        |               |    |       
-|        10        |                |            |
-|        11 (Last Week of November)     |                 |             |
+| 1 (2nd week of September)|  1     |   TA meeting                     |
+|        2        |          3      |    Meetings with Dr.Mireille lab, re-align project   + TA meeting      |
+|        3        |        1         |   Prepare for requirements gathering session       |
+|        4        |       2      | Requirements session  |
+|        5        |      7     | Research prov-gigapath model architecture for new data|
+|        6        |       10         | Attempt to make the model work locally, failed |
+|        7        |         10      | Other Attempts to fix local environment for the model, failed       |
+|        8        |           7     |    Jest Unit test foundation        |
+|        9        |          7     |  Expand Jest converage  |       
+|        10        |          8      |      E2E testing with Playwright and API integration tests      |
+|        11 (Last Week of November)     |      15           |       Finalizing Tests, adding git workflows, add documentation and improve code clarity      |
 |               |                |             |
 | Total |  | |
 
