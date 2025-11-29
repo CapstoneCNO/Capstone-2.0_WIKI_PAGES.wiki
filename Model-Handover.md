@@ -41,7 +41,7 @@ This project provides an AI-powered pipeline for automated segmentation of ather
 - **Architecture:** DINOv2-ViT Giant (1.5B params) + FiLM Decoder
 - **Input:** 256×256 px tiles from WSIs
 - **Output:** Per-pixel segmentation masks
-- **Primary Metric:** F1 Score for v1.0, Dice Score for v2.0
+- **Primary Metric:** F1 Score
 
 ### Known Limitations
 
