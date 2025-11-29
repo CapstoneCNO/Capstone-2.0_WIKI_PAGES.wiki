@@ -1,38 +1,33 @@
-# 🧠 Model Architecture Wiki
+# Model Architecture Wiki
 
 ## Prov-GigaPath_HRSeg: High-Resolution Whole Slide Image Segmentation
 
-This document provides a comprehensive overview of the machine learning model architecture used in the AI-Driven Plaque Segmentation project. 
-
 ---
 
-## 📋 Table of Contents
+## Table of Contents
 
 1.  [Overview](#overview)
 2. [Architecture Diagram](#architecture-diagram)
 3. [Core Components](#core-components)
-   - [Tile Backbone](#1-tile-backbone)
-   - [Slide Encoder](#2-slide-encoder)
-   - [FiLM Decoder](#3-film-decoder)
 4. [Model Variants](#model-variants)
 5. [Training Pipeline](#training-pipeline)
 6. [Inference Pipeline](#inference-pipeline)
 7. [Fine-tuning](#fine-tuning)
 8. [Hyperparameters](#hyperparameters)
 9. [Loss Functions](#loss-functions)
-10. [API Reference](#api-reference)
+10. [Directory Structure](#directory-structure)
 
 ---
 
 ## Overview
 
-**Prov-GigaPath_HRSeg** is a high-resolution segmentation framework built upon [prov-gigapath](https://github.com/prov-gigapath/prov-gigapath).  It enables efficient whole-slide image (WSI) tiling, model training, fine-tuning, inference, and stitching into full-resolution segmentation outputs.
+**Prov-GigaPath_HRSeg** is a high-resolution segmentation framework built upon [prov-gigapath](https://github. com/prov-gigapath/prov-gigapath).  It enables efficient whole-slide image (WSI) tiling, model training, fine-tuning, inference, and stitching into full-resolution segmentation outputs.
 
 ### Key Features
 
 | Feature | Description |
 |---------|-------------|
-| **Foundation Model** | Built on DINOv2-ViT Giant (1.5B parameters) |
+| **Foundation Model** | Built on DINOv2-ViT Giant (1. 5B parameters) |
 | **Tile Processing** | 256×256 px tiles with multi-level resolution support |
 | **Slide-Level Context** | LongNet-based slide encoder for global context |
 | **Conditional Decoding** | FiLM (Feature-wise Linear Modulation) for adaptive segmentation |
@@ -76,182 +71,71 @@ flowchart LR
 
 ### 1. Tile Backbone
 
-The **TileBackbone** wraps a pretrained DINOv2-ViT model to extract dense feature representations from image tiles. 
-
-```python
-class TileBackbone(nn. Module):
-    def __init__(self, base_model):
-        super().__init__()
-        self.base = base_model
-
-    def forward(self, x):
-        # x: [B, 3, 256, 256]
-        # Returns:
-        #   cls_token: [B, C]      - Global tile representation
-        #   fmap: [B, C, H, W]     - Dense feature map (16×16 for 256px input)
-```
-
-#### Key Features
+Wraps a pretrained DINOv2-ViT model to extract dense feature representations from image tiles.
 
 | Attribute | Value |
 |-----------|-------|
 | **Input Size** | 256 × 256 pixels |
-| **Embedding Dimension** | 1536 (ViT-Giant) |
-| **Output Feature Map** | 16 × 16 spatial resolution |
-| **Pretrained Weights** | DINOv2-ViT-Giant from HuggingFace |
-| **Trainable** | ❌ Frozen during training |
+| **Embedding Dimension** | 1536 |
+| **Output Feature Map** | 16 × 16 spatial |
+| **Trainable** | ❌ Frozen |
 
-#### Hook-Based Feature Extraction
-
-The backbone uses PyTorch forward hooks to extract intermediate representations:
-
-```python
-def hook(module, inp, out):
-    feats["tokens_pre_norm"] = out  # [B, 1+N, C]
-
-handle = self.base.blocks[-1].register_forward_hook(hook)
-```
+**Outputs:**
+- `cls_token` — Global tile representation
+- `fmap` — Dense feature map for decoder
 
 ---
 
 ### 2.  Slide Encoder
 
-The **Slide Encoder** (LongNet) aggregates tile-level CLS tokens into a single slide-level embedding that captures global context. 
+Aggregates all tile CLS tokens from a slide into a single embedding using LongNet Transformer.
 
 | Attribute | Value |
 |-----------|-------|
 | **Architecture** | LongNet Transformer |
-| **Input** | All tile CLS tokens from a slide |
 | **Output Dimension** | 768 |
-| **Purpose** | Provides slide-level context for FiLM conditioning |
-| **Trainable** | ❌ Frozen during training |
+| **Purpose** | Slide-level context for FiLM conditioning |
+| **Trainable** | ❌ Frozen |
 
 ---
 
-### 3.  FiLM Decoder
+### 3. FiLM Decoder
 
-The **SegDecoderWithFiLM** is the core trainable component that performs semantic segmentation using Feature-wise Linear Modulation (FiLM). 
+Performs semantic segmentation using Feature-wise Linear Modulation (FiLM), conditioning on the slide embedding.
 
-#### FiLM Mechanism
+| Attribute | Value |
+|-----------|-------|
+| **Input Channels** | 1536 |
+| **Upsampling Stages** | 4 (16×16 → 256×256) |
+| **Channel Progression** | 1536 → 768 → 384 → 192 → 96 |
+| **Conditioning** | Slide embedding (768-dim) |
+| **Trainable** | ✅ Yes |
 
-FiLM applies learned affine transformations conditioned on the slide embedding:
+**FiLM Mechanism:** Applies learned affine transformations (γ, β) to feature maps at each stage, conditioned on the slide embedding. This allows the decoder to adapt its behavior based on global slide context.
 
-```python
-class FiLM(nn.Module):
-    def __init__(self, d_in, c_out, limit=0.5, use_ln=True):
-        super().__init__()
-        self. ln = nn.LayerNorm(d_in) if use_ln else nn.Identity()
-        self.fc1 = nn.Linear(d_in, c_out)
-        self.act = nn.GELU()
-        self.fc2 = nn. Linear(c_out, 2 * c_out)
-        self.limit = limit
-
-    def forward(self, cond):  # cond: [B, d_in]
-        cond = self.ln(cond)
-        gb = self.fc2(self.act(self.fc1(cond)))  # [B, 2C]
-        gamma, beta = gb. chunk(2, dim=-1)
-        gamma = torch.tanh(gamma) * self.limit  # [-0.5, 0.5]
-        beta = torch.tanh(beta) * self.limit
-        return gamma, beta
-
-def apply_film(f, gamma, beta):
-    # f: [B, C, H, W]; gamma/beta: [B, C]
-    return (1 + gamma). unsqueeze(-1). unsqueeze(-2) * f + \
-           beta.unsqueeze(-1). unsqueeze(-2)
-```
-
-#### Decoder Architecture
-
-```python
-class SegDecoderWithFiLM(nn.Module):
-    def __init__(self, slide_dim=768, in_ch=1536, 
-                 chs=(768, 384, 192, 96), n_cls=None):
-        # 5 FiLM layers (input + 4 upsampling stages)
-        self.films = nn.ModuleList([
-            FiLM(slide_dim, c) for c in (in_ch,) + tuple(chs)
-        ])
-        
-        # Progressive upsampling: 16×16 → 32 → 64 → 128 → 256
-        self.up1 = Up(in_ch, chs[0])   # 1536 → 768
-        self.up2 = Up(chs[0], chs[1])  # 768  → 384
-        self.up3 = Up(chs[1], chs[2])  # 384  → 192
-        self. up4 = Up(chs[2], chs[3])  # 192  → 96
-        
-        # Final classification head
-        self.head = nn.Conv2d(chs[3], n_cls, 1)
-```
-
-#### Up Block
-
-Each upsampling block doubles spatial resolution and reduces channels:
-
-```python
-class Up(nn.Module):
-    def __init__(self, c_in, c_out):
-        super().__init__()
-        self.conv = nn.Sequential(
-            nn. Conv2d(c_in, c_out, 3, padding=1),
-            nn.GroupNorm(8, c_out),
-            nn. GELU(),
-            nn.Conv2d(c_out, c_out, 3, padding=1),
-            nn.GroupNorm(8, c_out),
-            nn.GELU(),
-        )
-    
-    def forward(self, x):
-        x = F.interpolate(x, scale_factor=2, mode='bilinear', 
-                          align_corners=False)
-        return self.conv(x)
-```
+**Up Blocks:** Each stage doubles spatial resolution via bilinear interpolation, then refines with Conv2D + GroupNorm + GELU layers.
 
 ---
 
 ## Model Variants
 
-### Standard Decoder (`film_decoder. py`)
+### Standard Decoder
 
-Basic FiLM decoder without skip connections. 
+Basic FiLM decoder without skip connections.  Uses only the final layer features from the tile backbone. 
 
-### Skip-Connection Decoder (`film_decoder_sc.py`)
+### Skip-Connection Decoder
 
-Enhanced decoder with multi-layer ViT skip connections:
+Enhanced decoder with multi-layer ViT skip connections.  Extracts features from intermediate ViT layers (e.g., layers 5, 11, 23, 39) and fuses them with decoder features at each upsampling stage for improved fine-grained segmentation.
 
-```python
-class SegDecoderWithFiLM(nn.Module):
-    def __init__(self, .. ., skip_layers=(5, 11, 23, 39), skip_in_ch=1536):
-        # Skip projections for each stage
-        self.skip_proj = nn.ModuleList([
-            nn.Conv2d(skip_in_ch, chs[i], 1, bias=False)
-            for i in range(4)
-        ])
-        
-        # Fusion blocks after concatenation
-        self. fuse1 = _Fuse(chs[0] + chs[0], chs[0])
-        self. fuse2 = _Fuse(chs[1] + chs[1], chs[1])
-        self. fuse3 = _Fuse(chs[2] + chs[2], chs[2])
-        self. fuse4 = _Fuse(chs[3] + chs[3], chs[3])
-```
+### Multi-Layer Tile Backbone
 
-### Multi-Layer Tile Backbone (`tile_backbone_sc.py`)
-
-Extracts features from multiple ViT layers for skip connections:
-
-```python
-class TileBackbone(nn.Module):
-    def __init__(self, base_model, layers=None):
-        # layers: e.g., [5, 11, 23, 39] for ViT-Giant
-        self.layers = sorted(set(layers)) if layers else None
-    
-    def forward(self, x):
-        # Returns: cls_token, fmap, cls_dict, fmap_dict
-        # where *_dict contains features from specified layers
-```
+Extended tile backbone that extracts features from multiple ViT layers simultaneously, enabling skip connections in the decoder.
 
 ---
 
 ## Training Pipeline
 
-### Entry Point: `main.py`
+### Command
 
 ```bash
 python main.py \
@@ -267,32 +151,22 @@ python main.py \
     --output_dir ./training_output
 ```
 
-### Training Loop
+### Training Flow
 
-```python
-for epoch in range(args.epochs):
-    # 1. Train one epoch
-    tr_loss = train_one_epoch(train_dl, tile_backbone, decoder, 
-                               optimizer, scaler, loss_fn, slide_encoder)
-    
-    # 2.  Update learning rate
-    scheduler.step()
-    
-    # 3. Validate periodically
-    if (epoch + 1) % args.val_frequency == 0:
-        val_stats = val_one_epoch(val_dl, tile_backbone, decoder, 
-                                   loss_fn, slide_encoder, args.NUM_CLASSES)
-        
-        # 4.  Save best model by F1 score
-        if val_stats['F1'] > best_score:
-            torch.save(checkpoint, output_dir / "best_model.pth")
-```
+1. **Load Models** — Initialize frozen tile backbone and slide encoder from HuggingFace; create trainable FiLM decoder
+2. **Prepare Data** — Load tiled WSIs and corresponding masks with augmentation transforms
+3. **Train Loop** — For each epoch:
+   - Forward pass through tile backbone → slide encoder → decoder
+   - Compute loss and backpropagate (decoder only)
+   - Update learning rate via OneCycleLR scheduler
+4. **Validate** — Evaluate mIoU, F1, and accuracy at specified intervals
+5. **Checkpoint** — Save best model based on F1 score
 
 ---
 
 ## Inference Pipeline
 
-### Entry Point: `inference.py`
+### Command
 
 ```bash
 python inference.py \
@@ -305,39 +179,19 @@ python inference.py \
 
 ### Inference Flow
 
-```python
-# 1. Load pretrained models
-tile_backbone = TileBackbone(tile_encoder). eval()
-decoder = SegDecoderWithFiLM(slide_dim=768, in_ch=1536, n_cls=num_classes)
-decoder.load_state_dict(checkpoint["model_state_dict"])
-
-# 2. For each slide
-for slide in slides:
-    # Extract tile embeddings
-    cls_tokens = tile_backbone(tiles)
-    
-    # Get slide embedding
-    slide_embed = slide_encoder(cls_tokens)
-    
-    # Generate predictions
-    for tile_batch in tile_loader:
-        _, fmap = tile_backbone(tiles)
-        logits = decoder(fmap, slide_embed)
-        
-        # Upsample to original resolution
-        logits_upsampled = F.interpolate(logits, size=img_size, 
-                                          mode="bilinear")
-        pred_mask = logits_upsampled. argmax(dim=1)
-        
-        # Save tile predictions
-        save_mask(pred_mask, output_path)
-```
+1.  **Load Models** — Load pretrained tile backbone, slide encoder, and trained decoder checkpoint
+2. **Process Each Slide:**
+   - Extract CLS tokens from all tiles
+   - Generate slide embedding via slide encoder
+   - For each tile batch: generate feature maps → decode with slide context → upsample logits
+3. **Save Predictions** — Output per-tile masks with coordinate-based filenames
+4. **Stitch** — Use `tools/stitches.py` to merge tile predictions into full-resolution WSI mask
 
 ---
 
 ## Fine-tuning
 
-### Entry Point: `finetune.py`
+### Command
 
 ```bash
 python finetune.py \
@@ -350,21 +204,21 @@ python finetune.py \
     --mask_dir_val /path/to/new/val/masks
 ```
 
-### Fine-tuning Strategy
+### Strategy
 
 | Component | Strategy |
 |-----------|----------|
 | **Tile Backbone** | ❄️ Frozen |
 | **Slide Encoder** | ❄️ Frozen |
 | **FiLM Decoder** | 🔥 Trainable |
-| **Learning Rate** | 1e-4 (lower than training) |
-| **Checkpoint Loading** | Non-strict (allows head size changes) |
+| **Learning Rate** | 1e-4 (lower than initial training) |
+| **Checkpoint Loading** | Non-strict (allows head size changes for different class counts) |
 
 ---
 
 ## Hyperparameters
 
-### Default Training Configuration
+### Training Configuration
 
 | Parameter | Default | Description |
 |-----------|---------|-------------|
@@ -380,18 +234,9 @@ python finetune.py \
 ### Learning Rate Schedule
 
 Uses **OneCycleLR** with cosine annealing:
-
-```python
-scheduler = torch.optim.lr_scheduler.OneCycleLR(
-    optimizer,
-    max_lr=learning_rate,
-    epochs=epochs,
-    steps_per_epoch=len(train_dl),
-    pct_start=0.05,        # 5% warmup
-    div_factor=10.0,       # Initial LR = max_lr / 10
-    final_div_factor=1e2,  # Final LR = max_lr / 100
-)
-```
+- **Warmup:** 5% of total training
+- **Initial LR:** max_lr / 10
+- **Final LR:** max_lr / 100
 
 ---
 
@@ -399,80 +244,16 @@ scheduler = torch.optim.lr_scheduler.OneCycleLR(
 
 ### Focal Loss (Default)
 
-Addresses class imbalance by down-weighting easy examples:
-
-```python
-class FocalLoss(nn.Module):
-    def __init__(self, alpha=0.25, gamma=2.0):
-        self.alpha = alpha
-        self.gamma = gamma
-```
+Addresses class imbalance by down-weighting easy examples. 
 
 | Parameter | Default | Description |
 |-----------|---------|-------------|
 | `alpha` | 0. 25 | Balancing factor for positive class |
-| `gamma` | 2.0 | Focusing parameter (higher = more focus on hard examples) |
+| `gamma` | 2. 0 | Focusing parameter (higher = more focus on hard examples) |
 
 ### CE + Dice Loss
 
-Combined Cross-Entropy and Dice loss:
-
-```python
-class CE_DiceLoss(nn.Module):
-    # Combines pixel-wise CE with region-based Dice
-```
-
----
-
-## API Reference
-
-### TileBackbone
-
-```python
-TileBackbone(base_model: nn.Module, layers: Optional[List[int]] = None)
-```
-
-**Parameters:**
-- `base_model`: Pretrained DINOv2-ViT model
-- `layers`: Optional list of layer indices for skip connections
-
-**Returns:**
-- `cls_token`: `[B, C]` - Global tile representation
-- `fmap`: `[B, C, H, W]` - Dense feature map
-- `cls_dict` (optional): Per-layer CLS tokens
-- `fmap_dict` (optional): Per-layer feature maps
-
----
-
-### SegDecoderWithFiLM
-
-```python
-SegDecoderWithFiLM(
-    slide_dim: int = 768,
-    in_ch: int = 1536,
-    chs: Tuple[int] = (768, 384, 192, 96),
-    n_cls: int = None,
-    skip_layers: Tuple[int] = (5, 11, 23, 39),  # SC variant only
-    skip_in_ch: int = 1536                       # SC variant only
-)
-```
-
-**Parameters:**
-- `slide_dim`: Dimension of slide embedding (FiLM conditioning)
-- `in_ch`: Input feature map channels
-- `chs`: Channel progression through upsampling stages
-- `n_cls`: Number of output classes
-- `skip_layers`: ViT layer indices for skip connections (SC variant)
-- `skip_in_ch`: Channel dimension of skip features (SC variant)
-
-**Forward Signature:**
-```python
-def forward(self, fmap, slide_vec, skip_fmaps=None):
-    # fmap: [B, in_ch, H, W]
-    # slide_vec: [B, slide_dim]
-    # skip_fmaps: Optional dict of layer_idx -> [B, C, H, W]
-    # Returns: [B, n_cls, H_out, W_out]
-```
+Combines pixel-wise Cross-Entropy with region-based Dice loss for balanced optimization.
 
 ---
 
@@ -481,40 +262,37 @@ def forward(self, fmap, slide_vec, skip_fmaps=None):
 ```
 prov-gigapath_HRSeg/
 ├── models/
-│   ├── tile_backbone.py      # Standard tile encoder wrapper
-│   ├── tile_backbone_sc.py   # Multi-layer skip connection variant
-│   ├── film_decoder.py       # Standard FiLM decoder
-│   └── film_decoder_sc.py    # Skip connection FiLM decoder
+│   ├── tile_backbone.py        # Standard tile encoder wrapper
+│   ├── tile_backbone_sc.py     # Multi-layer skip connection variant
+│   ├── film_decoder.py         # Standard FiLM decoder
+│   └── film_decoder_sc.py      # Skip connection FiLM decoder
 ├── gigapath/
-│   ├── pipeline.py           # Model loading & data utilities
-│   ├── slide_encoder.py      # LongNet slide encoder
-│   ├── pos_embed.py          # Positional embeddings
+│   ├── pipeline.py             # Model loading & data utilities
+│   ├── slide_encoder.py        # LongNet slide encoder
+│   ├── pos_embed.py            # Positional embeddings
 │   └── classification_head.py
 ├── engines/
-│   ├── train.py              # Training loop & loss functions
-│   └── val. py                # Validation metrics
+│   ├── train.py                # Training loop & loss functions
+│   └── val.py                  # Validation metrics
 ├── data/
-│   └── dataloader_. py        # Dataset classes
+│   └── dataloader_. py          # Dataset classes
 ├── utils/
-│   └── training_stats.py     # Metric tracking & visualization
+│   └── training_stats.py       # Metric tracking & visualization
 ├── tools/
-│   ├── tiling_img_inference.py
-│   ├── process_img.py
-│   ├── process_mask.py
-│   ├── stitches. py
-│   └── RGBtoClass.py
-├── main.py                   # Training entry point
-├── main_2. 0.py               # Enhanced training
-├── inference.py              # Inference entry point
-├── inference_2.0. py          # Enhanced inference
-├── finetune.py               # Fine-tuning entry point
-└── finetune_2. 0.py           # Enhanced fine-tuning
+│   ├── tiling_img_inference.py # Tile WSIs for inference
+│   ├── process_img. py          # Image format conversion
+│   ├── process_mask.py         # Mask format conversion
+│   ├── stitches.py             # Merge tile predictions
+│   └── RGBtoClass.py           # Convert RGB masks to class labels
+├── main.py                     # Training entry point
+├── inference.py                # Inference entry point
+└── finetune. py                 # Fine-tuning entry point
 ```
 
 ---
 
 ## References
 
-- [Prov-GigaPath](https://github.com/prov-gigapath/prov-gigapath) - Foundation model
-- [DINOv2](https://github.com/facebookresearch/dinov2) - Vision Transformer backbone
-- [FiLM: Visual Reasoning with a General Conditioning Layer](https://arxiv.org/abs/1709.07871) - FiLM mechanism
+- [Prov-GigaPath](https://github.com/prov-gigapath/prov-gigapath) — Foundation model
+- [DINOv2](https://github.com/facebookresearch/dinov2) — Vision Transformer backbone
+- [FiLM: Visual Reasoning with a General Conditioning Layer](https://arxiv.org/abs/1709.07871) — FiLM mechanism
