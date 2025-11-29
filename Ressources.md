@@ -23,3 +23,8 @@ A. Babier, B. Zhang, R. Mahmood, K.L. Moore, T.G. Purdie, A.L. McNiven, T.C.Y. C
 
 ## NOTION
 [NOTION](https://www.notion.so/2946b2d5ede58046939fd44b5337930c?v=2946b2d5ede58013a9bb000c36585e2b)
+
+## MODEL
+- [Prov-GigaPath](https://github.com/prov-gigapath/prov-gigapath) — Foundation model
+- [DINOv2](https://github.com/facebookresearch/dinov2) — Vision Transformer backbone
+- [FiLM: Visual Reasoning with a General Conditioning Layer](https://arxiv.org/abs/1709.07871) — FiLM mechanism
