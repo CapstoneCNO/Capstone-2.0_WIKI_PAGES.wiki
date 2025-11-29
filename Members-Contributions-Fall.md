@@ -43,10 +43,10 @@
 |        3        |        1         |   Prepare for requirements gathering session       |
 |        4        |       2      | Requirements session  |
 |        5        |      7     | Research prov-gigapath model architecture for new data|
-|        6        |       10         | Attempt to make the model work locally, failed |
+|        6        |       10         | Attempt to make the model work locally,  failed to due to environment issues |
 |        7        |         10      | Other Attempts to fix local environment for the model, failed       |
-|        8        |           7     |    Jest Unit test foundation        |
-|        9        |          7     |  Expand Jest converage  |       
+|        8        |           7     |    Jest Unit test foundation, added unit tests for the basic react components        |
+|        9        |          7     |  Expand Jest converage, add unit tests for edge cases  |       
 |        10        |          8      |      E2E testing with Playwright and API integration tests      |
 |        11 (Last Week of November)     |      15           |       Finalizing Tests, adding git workflows, add documentation and improve code clarity      |
 |               |                |             |
