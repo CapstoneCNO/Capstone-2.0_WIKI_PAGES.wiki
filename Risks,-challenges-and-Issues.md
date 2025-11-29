@@ -138,5 +138,5 @@ Folder names and filenames were normalized to prevent path errors.
 ### Hyperparameter grid search
   Since training already takes a long time, grid search takes a very long time. To address this, we try to use as few combinations of parameters as possible while still learning as much as possible. We used fewer combinations, but ran the grid search with new values multiple times to move towards better hyperparameters.
 
-### Model version 2.0 struggles to learn
-  This new code came in very late, so there are still improvements to be made.
+### Model version 2.0 seems to be overfitting more strongly
+  This code is not ready yet and will be perfected later.
