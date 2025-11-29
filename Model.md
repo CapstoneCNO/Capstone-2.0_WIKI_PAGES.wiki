@@ -43,67 +43,31 @@ This document provides a comprehensive overview of the machine learning model ar
 ## Architecture Diagram
 
 ```mermaid
-flowchart TB
-    subgraph Input["📥 Input Layer"]
-        WSI["Whole Slide Image<br/>(WSI)"]
-        Tiles["Image Tiles<br/>[B, 3, 256, 256]"]
+flowchart LR
+    subgraph Input
+        WSI["Whole Slide Image"]
     end
 
-    subgraph TileEncoder["🔲 Tile Backbone (Frozen)"]
-        ViT["DINOv2-ViT Giant<br/>(1536-dim)"]
-        CLS["CLS Token<br/>[B, 1536]"]
-        PatchTokens["Patch Tokens<br/>[B, N, 1536]"]
-        FMap["Feature Map<br/>[B, 1536, 16, 16]"]
+    subgraph Encoding["Feature Extraction (Frozen)"]
+        Tiles["256×256 Tiles"]
+        TileEnc["Tile Backbone<br/>DINOv2-ViT"]
+        SlideEnc["Slide Encoder<br/>LongNet"]
     end
 
-    subgraph SlideEncoder["🖼️ Slide Encoder (Frozen)"]
-        LongNet["LongNet Transformer"]
-        SlideEmbed["Slide Embedding<br/>[1, 768]"]
+    subgraph Decoding["Segmentation (Trainable)"]
+        FiLM["FiLM Decoder<br/>4× Upsample + Conditioning"]
     end
 
-    subgraph Decoder["🎯 FiLM Decoder (Trainable)"]
-        FiLM0["FiLM Layer 0"]
-        Up1["Up Block 1<br/>1536→768"]
-        FiLM1["FiLM Layer 1"]
-        Up2["Up Block 2<br/>768→384"]
-        FiLM2["FiLM Layer 2"]
-        Up3["Up Block 3<br/>384→192"]
-        FiLM3["FiLM Layer 3"]
-        Up4["Up Block 4<br/>192→96"]
-        FiLM4["FiLM Layer 4"]
-        Head["Segmentation Head<br/>96→N_classes"]
-    end
-
-    subgraph Output["📤 Output"]
-        Logits["Logits<br/>[B, K, H, W]"]
+    subgraph Output
         Mask["Segmentation Mask"]
     end
 
     WSI --> Tiles
-    Tiles --> ViT
-    ViT --> CLS
-    ViT --> PatchTokens
-    PatchTokens --> FMap
-    CLS --> LongNet
-    LongNet --> SlideEmbed
-
-    FMap --> FiLM0
-    SlideEmbed --> FiLM0
-    FiLM0 --> Up1
-    SlideEmbed --> FiLM1
-    Up1 --> FiLM1
-    FiLM1 --> Up2
-    SlideEmbed --> FiLM2
-    Up2 --> FiLM2
-    FiLM2 --> Up3
-    SlideEmbed --> FiLM3
-    Up3 --> FiLM3
-    FiLM3 --> Up4
-    SlideEmbed --> FiLM4
-    Up4 --> FiLM4
-    FiLM4 --> Head
-    Head --> Logits
-    Logits --> Mask
+    Tiles --> TileEnc
+    TileEnc -->|"Feature Maps<br/>[B,1536,16,16]"| FiLM
+    TileEnc -->|"CLS Tokens"| SlideEnc
+    SlideEnc -->|"Slide Context<br/>[1,768]"| FiLM
+    FiLM --> Mask
 ```
 
 ---
