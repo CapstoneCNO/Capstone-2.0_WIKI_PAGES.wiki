@@ -208,6 +208,8 @@ Expected:
 
 # PART 5 --- Run Frontend (React + Vite)
 
+Open another terminal: 
+
 ``` bash
 npm run dev
 ```
