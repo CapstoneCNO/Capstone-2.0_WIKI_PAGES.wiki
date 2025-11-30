@@ -11,9 +11,9 @@
 |        8        |       4        | Connecting flask backend with Google Colab + Uploading images through the local frontend            |
 |        9        |       15        | Adapting training notebook to minimum viable to segment new images + downloading masks from the cloud to the local app (following animal structure) + mapping slides and masks to display automatically after segmentation + DEMO with client and collaborators|       
 |        10        |       5         | Start implementing batch segmentation           |
-|        11 (Last Week of November)     |      25           | Batch segmenattion, session management (dynamic paths), session restauration, presentation and documentation + Final client meeting            |
+|        11 (Last Week of November)     |      30           | Batch segmenattion, session management (dynamic paths), session restauration, presentation and documentation + Final client meeting            |
 |               |                |             |
-| Total | 115 | |
+| Total | 120 | |
 
 ----------------------------------------------------------------------------------
 ## Member: Nicholas Beaulieu
