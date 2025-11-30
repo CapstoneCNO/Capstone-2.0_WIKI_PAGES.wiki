@@ -4,7 +4,7 @@ This repository provides a complete pipeline for Whole Slide Image (WSI)
 inference using:
 
 -   **Google Colab** → Gigapath HRSeg segmentation backend\
--   **Ngrok (reserved domain + basic auth)** → public tunnel to Colab\
+-   **Ngrok (reserved domain + basic auth)** → private tunnel to Colab\
 -   **Local Flask backend** → proxy API for the frontend\
 -   **React + Vite frontend** → user interface for segmentation
 
@@ -81,6 +81,8 @@ Run the provided FlashAttention installation cell in the notebook.
 
 ## 6. Configure Ngrok (token + reserved domain)
 
+If you do not already have an NGROK account, sign up and get your token as well as your domain: https://dashboard.ngrok.com/login 
+
 ``` python
 from pyngrok import ngrok
 
@@ -95,7 +97,7 @@ from pyngrok import ngrok
 
 ------------------------------------------------------------------------
 
-## 7. Start the Colab Flask server (public tunnel)
+## 7. Start the Colab Flask server (private tunnel)
 
 Your notebook will produce something like:
 
