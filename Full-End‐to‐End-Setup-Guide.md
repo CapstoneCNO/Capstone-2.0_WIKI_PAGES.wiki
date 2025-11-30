@@ -176,6 +176,13 @@ Open browser → DevTools → Network → Send request to:
 
     /api/hello
 
+or 
+
+``` bash
+curl http://localhost:5000/api/hello
+
+``` 
+
 Expected:
 
 ``` json
