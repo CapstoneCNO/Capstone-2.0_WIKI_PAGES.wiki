@@ -1,188 +1,222 @@
-# WSI Segmentation Demo — Full End-to-End Setup Guide
+# WSI Segmentation Demo --- Full End-to-End Setup Guide
 
-This repository contains the full pipeline for Whole Slide Image (WSI) inference using:
+This repository provides a complete pipeline for Whole Slide Image (WSI)
+inference using:
 
-- **Google Colab** as the segmentation backend (Gigapath HRSeg)
-- **Ngrok** to expose the Colab API to the public
-- **Local Flask backend** as a proxy for the React app
-- **React + Vite frontend** for the user-facing interface
+-   **Google Colab** → Gigapath HRSeg segmentation backend\
+-   **Ngrok (reserved domain + basic auth)** → public tunnel to Colab\
+-   **Local Flask backend** → proxy API for the frontend\
+-   **React + Vite frontend** → user interface for segmentation
 
-This README provides the complete setup instructions to run the entire system from end to end.
+This guide walks you through running the entire system end-to-end.
 
----
+------------------------------------------------------------------------
 
 # System Architecture Overview
 
-**React (Vite) → Local Flask → Ngrok Tunnel → Colab Segmentation Server**
+    React (Vite) → Local Flask → Ngrok Tunnel → Colab Segmentation Server
 
-- Frontend sends requests to `http://localhost:5000`
-- Flask forwards requests to Ngrok
-- Ngrok forwards requests to the Colab server
-- Colab runs segmentation and returns results back through the chain
+-   The **React app** sends API requests to `http://localhost:5000`
+-   The **local Flask backend** forwards requests
+-   **Ngrok** exposes the Colab server securely
+-   **Colab** performs segmentation and returns predictions
 
----
+------------------------------------------------------------------------
 
-# PART 1 — Start the Segmentation API in Google Colab
+# PART 1 --- Start the Segmentation API in Google Colab
 
-Open the notebook:  
-**[Server_Notebook.ipynb](https://github.com/CapstoneCNO/Capstone-2.0_SOURCE_CODE/blob/main/backend/Server_Notebook.ipynb)**
+Open:
 
-Follow these steps:
+**`Server_Notebook.ipynb`**
+
+and follow the steps below.
+
+------------------------------------------------------------------------
 
 ## 1. Mount Google Drive
 
-## 2. Add repository to Python path & install Flask
+``` python
+from google.colab import drive
+drive.mount('/content/drive')
+```
 
-```python
+------------------------------------------------------------------------
+
+## 2. Add repo to Python path & install Flask
+
+``` python
 import sys
 sys.path.append("/content/drive/MyDrive/prov-gigapath_HRSeg")
 
 !pip install flask flask-cors
 ```
 
+------------------------------------------------------------------------
+
 ## 3. Install Dependencies
 
 If you see:
 
-```
-WARNING: numpy was previously imported...
-You must restart the runtime.
-```
+    WARNING: numpy was previously imported...
+    You must restart the runtime.
 
-* Click **Restart Runtime**  
-* Re-run installation.
+* Click **Runtime → Restart runtime**\
+* Re-run installation cells.
+
+------------------------------------------------------------------------
 
 ## 4. Install libvips
 
-Run:
-
-```
-# Install libvips system library
+``` bash
+apt-get install -y libvips
 ```
 
-## 5. Install FlashAttention wheels
+------------------------------------------------------------------------
 
-Run the FlashAttention installation cell.
+## 5. Install FlashAttention
 
-## 6. Configure Ngrok
+Run the provided FlashAttention installation cell in the notebook.
 
-```python
+------------------------------------------------------------------------
+
+## 6. Configure Ngrok (token + reserved domain)
+
+``` python
 from pyngrok import ngrok
+
 ngrok.set_auth_token("<YOUR_AUTH_TOKEN>")
 ```
 
 If needed:
 
-```python
+``` python
 from pyngrok import ngrok
 ```
 
-## 7. Start the Colab Flask Server
+------------------------------------------------------------------------
 
-You will see something like:
+## 7. Start the Colab Flask server (public tunnel)
 
+Your notebook will produce something like:
+
+    <NgrokTunnel: "https://xxxxxx.ngrok-free.dev" -> "http://localhost:5000">
+
+Copy your Ngrok reserved domain:
+
+### https://xxxxxx.ngrok-free.dev`
+
+This is the public endpoint your **local Flask server will forward to**.
+
+------------------------------------------------------------------------
+
+# PART 2 --- Configure the Local Flask Backend
+
+Open:
+
+    backend/app.py
+
+------------------------------------------------------------------------
+
+## 1. Add your Ngrok reserved domain + basic auth
+
+``` python
+NGROK_URL = "https://xxxxxx.ngrok-free.dev"
+
+NGROK_USER = "user"
+NGROK_PASS = "password"
 ```
-<NgrokTunnel: "https://your-ngrok-url.ngrok-free.dev" -> "http://localhost:5000">
-```
 
-Copy your Ngrok URL:
-
-### `https://your-ngrok-url.ngrok-free.dev`
-
----
-
-# PART 2 — Configure the Local Flask Backend
-
-Edit:
-
-```
-backend/app.py
-```
-
-## 1. Add your Ngrok URL
-
-```python
-NGROK_URL = "https://your-ngrok-url.ngrok-free.dev"
-```
+------------------------------------------------------------------------
 
 ## 2. Add a test route
 
-```python
+``` python
 @app.route("/api/hello")
 def hello():
     return jsonify({"message": "Hello from LOCAL Flask!"})
 ```
 
----
+------------------------------------------------------------------------
 
-# PART 3 — Run the Local Backend (Flask)
+# PART 3 --- Run the Local Backend (Flask)
 
-## 1. Activate virtual environment
+## 1. Activate your virtual environment
 
-```powershell
-.\capstone\Scriptsctivate
+``` powershell
+.\capstone\Scripts\activate
 ```
 
-## 2. Navigate to backend folder
+## 2. Navigate to backend
 
-```powershell
+``` powershell
 cd backend
 ```
 
 ## 3. Start backend
 
-```powershell
+``` powershell
 python app.py
 ```
 
-Expected output:
+You should see:
 
-```
-🚀 Local backend running on port 5000...
-📡 Forwarding segmentation → https://your-ngrok-url.ngrok-free.dev/api/segment
-📡 Forwarding uploads     → https://your-ngrok-url.ngrok-free.dev/api/upload
-```
+    🚀 Local backend running on port 5000...
+    📡 Forwarding segmentation → https://xxxxxx.ngrok-free.dev/api/segment
+    📡 Forwarding uploads     → https://xxxxxxx.ngrok-free.dev/api/upload
 
----
+------------------------------------------------------------------------
 
-# PART 4 — Verify Everything
+# PART 4 --- Verify All Connections
 
-## A. Verify LOCAL backend (React → Local Flask)
+## A. Test LOCAL backend (React → Flask)
 
-Open DevTools → Network → `/api/hello`
+Open browser → DevTools → Network → Send request to:
 
-Expected:
-
-```json
-{ "message": "Hello from LOCAL Flask!" }
-```
-
-## B. Verify NGROK → COLAB backend via curl
-
-```cmd
-curl https://your-ngrok-url.ngrok-free.dev/api/hello
-```
+    /api/hello
 
 Expected:
 
-```json
+``` json
+{"message": "Hello from LOCAL Flask!"}
+```
+
+------------------------------------------------------------------------
+
+## B. Test NGROK → COLAB backend
+
+``` bash
+curl https://xxxxx.ngrok-free.dev/api/hello \
+     -u user:password
+```
+
+Expected:
+
+``` json
 {"message":"Hello from Colab backend!"}
 ```
 
----
+------------------------------------------------------------------------
 
-# PART 5 — Run Frontend (React + Vite)
+# PART 5 --- Run Frontend (React + Vite)
 
-```powershell
+``` bash
 npm run dev
 ```
 
-Your full pipeline is now active:
+Your full system is now connected:
 
-**React → Local Flask → Ngrok → Colab Segmentation Server**
+### ✔ React
 
----
+### ✔ Local Flask
 
-# DONE — All connections verified!
+### ✔ Ngrok (with reserved domain + auth)
 
+### ✔ Colab Segmentation Server
 
+------------------------------------------------------------------------
+
+# DONE --- Full Pipeline Operational
+
+**React → Flask → Ngrok → Colab → HRSeg WSI Segmentation Pipeline**
+
+Ready for inference, testing, and integration.
