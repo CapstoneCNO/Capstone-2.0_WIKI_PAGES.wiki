@@ -521,9 +521,9 @@ If running out of GPU memory:
 
 | Name | Role | Email |
 |------|------|-------|
-| Alejandra Carolina González González | Project Manager | agonz024@uottawa. ca |
-| Nicholas Beaulieu | QA Manager | nbeau066@uottawa.ca |
-| Omar Ouadouha | Lead Developer | oouad032@uottawa. ca |
+| Alejandra Carolina González González | Project Manager (Lead Developer) | agonz024@uottawa. ca |
+| Nicholas Beaulieu | Model Developer | nbeau066@uottawa.ca |
+| Omar Ouadouha | QA Manager | oouad032@uottawa. ca |
 
 ### Customer
 
