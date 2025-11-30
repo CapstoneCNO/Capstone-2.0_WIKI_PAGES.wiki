@@ -33,4 +33,26 @@ In machine learning and particularly in language and vision models, **hallucinat
 ## VLM (Vision-Language Models)
 **Vision-Language Models (VLMs)** are a class of machine learning models designed to process both visual and textual information. These models can perform tasks such as image captioning, visual question answering, and even generating descriptions of images based on input text. They integrate information from both modalities to enhance performance on tasks that involve both image and text.
 
+**WSI (Whole Slide Image):**  
+Digital image of an entire microscope slide, typically very large (gigapixels).
+
+**Plaque:**  
+Biological deposit or lesion detected in tissue samples (context-dependent: atherosclerotic plaque, amyloid plaque, etc.).
+
+**Segmentation:**  
+Process of partitioning an image into regions of interest, typically using AI models.
+
+**ROI (Region of Interest):**  
+Specific area of an image selected for analysis or annotation.
+
+**Mask:**  
+Binary or grayscale image representing segmented regions (white = plaque, black = background).
+
+**Labeling:**  
+Manual annotation of regions with user-provided names/categories.
+
+**ImageJ:**  
+Open-source image processing program widely used in scientific research.
+
+
 _This content was generated with the assistance of OpenAI’s ChatGPT (April 3, 2025). The information was verified using our derived knowledge from subject relevant literature; ChatGPT was used primarily to streamline the content and avoid overcrowding the text with citations._
