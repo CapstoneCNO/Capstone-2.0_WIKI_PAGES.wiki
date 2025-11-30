@@ -15,6 +15,7 @@ The new project is still directly under the supervision of **Dr. Christopher Sun
 While both projects share a **common AI pipeline structure**
 
 an image →  processed by a model →  producing a segmentation 
+
 the **clinical focus, datasets, models, and UI requirements** differed enough that a **full restart** was necessary.
 
 ---
