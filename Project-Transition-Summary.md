@@ -12,10 +12,9 @@ During the Fall term, due to **changes in lab priorities**, our client suggested
 Approval was granted by **Miguel Garzón** on **March 30, 2025**.  
 The new project is still directly under the supervision of **Dr. Christopher Sun**, with additional collaborator: **Dr. Mireille Ouimet**, University of Ottawa Heart Institute.
 
-While both projects share a **common AI pipeline structure**—  
-✔ an image →  
-✔ processed by a model →  
-✔ producing a segmentation—  
+While both projects share a **common AI pipeline structure**
+
+an image →  processed by a model →  producing a segmentation 
 the **clinical focus, datasets, models, and UI requirements** differed enough that a **full restart** was necessary.
 
 ---
