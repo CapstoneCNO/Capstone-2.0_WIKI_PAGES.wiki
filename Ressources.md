@@ -21,8 +21,11 @@ A. Babier, B. Zhang, R. Mahmood, K.L. Moore, T.G. Purdie, A.L. McNiven, T.C.Y. C
 ## TAIGA
 [TAIGA](https://tree.taiga.io/project/carogg28-capstone/kanban)
 
-## NOTION
+## ISSUES KANBAN
 [NOTION](https://www.notion.so/2946b2d5ede58046939fd44b5337930c?v=2946b2d5ede58013a9bb000c36585e2b)
+
+## NOTION
+[NOTION](https://www.notion.so/2946b2d5ede580c6826de11bb6c724c0?v=2946b2d5ede5802190a6000cd397aa5b)
 
 ## MODEL
 ### [Prov-GigaPath](https://github.com/prov-gigapath/prov-gigapath) 
