@@ -1,21 +1,156 @@
-# FRONTEND
+# Frontend Development Notes & Issue Resolutions
 
-- Was able to load .tif but tif was not being display, had to convert to png only for diaply while still saving the original .tif
+-----------------------------------------------------------------------
 
-- “Electron API not available”
- the app was being launched with npm run dev, which only runs the Vite development server in a normal browser. That means Electron wasn’t actually running, so your preload script never executed and the bridge (window.electron.saveProject) didn’t exist.
-Then, when you tried to start Electron, you got another error — “require is not defined in ES module scope”. This happened because your project’s package.json was set to "type": "module", which tells Node to treat all .js files as ES modules. However, your Electron files (main.js and preload.js) were written using the older CommonJS syntax (require, module.exports), so Node refused to run them.
-The solution was to rename your Electron files from .js to .cjs, and update your package.json so the main entry points to "electron/main.cjs". That change tells Node to treat those files as CommonJS, which makes require() work again.
-Once you did that and ran npm run dev, Electron started properly. It loaded your React app inside an Electron window, ran the preload script, and exposed window.electron.saveProject() to the renderer process. That means your automatic save feature now works as intended — available only when the app is running through Electron, not in a regular browser.
-In short:
+## 1. TIFF Image Display Issue
 
-The browser version couldn’t access the file system, so the Electron API wasn’t available.
+### Problem
 
-The “require” error happened because of a mismatch between ES modules and CommonJS.
+The application correctly loaded `.tif` Whole Slide Images (WSIs), but
+**the images could not be displayed in the browser or in Electron
+Canvas**. This occurs because:
 
-Renaming the Electron files to .cjs and updating the package.json fixed everything.
+-   Browsers do **not** natively support multi-channel, pyramid, or
+    high-bit-depth TIFFs.
+-   Canvas elements also cannot rasterize these formats directly.
+-   Libraries such as HTML `<img>` and `<canvas>` expect `.png` or
+    `.jpeg` formats.
 
-Now, when you run npm run dev, both Vite and Electron start together, the bridge loads, and auto-save works perfectly.
+### Solution
+
+A two-path handling system was implemented:
+
+1.  **Keep the original `.tif` exactly as uploaded**
+    -   Required for segmentation, model inference, and future analysis.
+2.  **Generate a `.png` preview only for display purposes**
+    -   Lightweight and universally supported in React + Electron.
+    -   Does not modify original medical data.
+
+### Result
+
+-   The application now shows an accurate preview for users.\
+-   The TIFF file remains intact.\
+-   Performance and compatibility improved significantly.
+
+------------------------------------------------------------------------
+
+## 2. Electron API Not Available (`window.electron` undefined)
+
+### Problem
+
+Running the app with:
+
+    npm run dev
+
+launched **only the Vite dev server in a normal browser**, meaning:
+
+-   Electron **did not start**
+-   `preload.cjs` never executed
+-   The IPC bridge was not created
+-   `window.electron.saveProject()` was undefined
+
+### Root Cause
+
+Electron APIs **only exist inside Electron**, not in Chrome/Firefox.\
+Since Vite was running alone, the renderer had no access to filesystem
+operations.
+
+### Solution
+
+The development script was updated so that:
+
+-   Vite starts,
+-   Electron launches simultaneously,
+-   Preload scripts run properly,
+-   The secure IPC bridge becomes available.
+
+### Result
+
+All filesystem features (auto-save, project management, local storage
+paths) now work correctly when the app is run through Electron.
+
+------------------------------------------------------------------------
+
+## 3. ES Modules vs. CommonJS Conflict (`require is not defined`)
+
+### Problem
+
+Electron threw the error:
+
+> `require is not defined in ES module scope`
+
+because the project had:
+
+``` json
+"type": "module"
+```
+
+in `package.json`, forcing Node to treat all `.js` files as **ES
+modules**, but Electron's entry files used **CommonJS** syntax:
+
+``` js
+const { app, BrowserWindow } = require("electron");
+```
+
+### Solution
+
+The Electron entry files were renamed:
+
+-   `main.js → main.cjs`
+-   `preload.js → preload.cjs`
+
+And `package.json` was updated:
+
+``` json
+{
+  "main": "electron/main.cjs"
+}
+```
+
+### Result
+
+-   Node now interprets these files as CommonJS\
+-   `require()` is valid again\
+-   Electron boots correctly\
+-   Preload bridge exposes APIs without errors
+
+------------------------------------------------------------------------
+
+## 4. CORS Issue When Editing Output Masks
+
+### Problem
+
+When attempting to edit or update segmentation masks retrieved from the
+backend, the browser raised **CORS (Cross-Origin Resource Sharing)**
+errors. This happened because:
+
+-   The backend server (Flask) and the frontend (Electron/Vite) were
+    running on different ports.
+-   Mask editing required **PUT/POST** operations.
+-   These requests were blocked unless explicitly allowed by the
+    backend.
+
+### Fix
+
+We updated the Flask backend to include proper CORS headers:
+
+``` python
+from flask_cors import CORS
+
+CORS(app, resources={r"/*": {"origins": "*"}}, supports_credentials=True)
+```
+
+This ensures that:
+
+-   The frontend can request masks,
+-   Modify them,
+-   And upload updates without cross-origin errors.
+
+### Result
+
+Mask editing tools now function correctly across the full pipeline.
+
+------------------------------------------------------------------------
 
 # Backend
 ## Remote Access to Local Flask Backend
