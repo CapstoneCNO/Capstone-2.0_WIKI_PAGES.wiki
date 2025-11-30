@@ -239,4 +239,4 @@ wsi://masks/<animal>/<mask>.png
 
 ## 10. Summary
 
-This updated system design describes a sophisticated hybrid architecture blending Electron/React for UI, Flask for orchestration, and a remote Colab for ML inference via ngrok tunneling. It includes custom protocol handling for whole-slide images, secure forwarding, mask storage, IPC-based project management, and a robust local file structure that enables high-performance segmentation workflows.
+This system design section describes a sophisticated hybrid architecture blending Electron/React for UI, Flask for orchestration, and a remote Colab for ML inference via ngrok tunneling. It includes custom protocol handling for whole-slide images, secure forwarding, mask storage, IPC-based project management, and a robust local file structure that enables high-performance segmentation workflows.
