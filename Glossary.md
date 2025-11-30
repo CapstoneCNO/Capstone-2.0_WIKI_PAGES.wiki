@@ -36,7 +36,7 @@ In machine learning and particularly in language and vision models, **hallucinat
 ## WSI (Whole Slide Image):
 Digital image of an entire microscope slide, typically very large (gigapixels).
 
-## *Plaque:
+## Plaque:
 Biological deposit or lesion detected in tissue samples (context-dependent: atherosclerotic plaque, amyloid plaque, etc.).
 
 ## Segmentation:
