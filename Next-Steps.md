@@ -59,10 +59,10 @@ Local frontend + cloud or on-prem model server.
 ## 5. Integration With Handover Document
 
 Before deployment: 
-*** Review Future Work section**
-*** Implement smoother progress reporting **
-*** Improve caching and session management**
-*** Harden edge-case handling**
+* Review Future Work section
+* Implement smoother progress reporting 
+* Improve caching and session management
+* Harden edge-case handling
 
 ## 6. Additional Considerations
 
