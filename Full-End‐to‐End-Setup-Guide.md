@@ -25,7 +25,7 @@ This README provides the complete setup instructions to run the entire system fr
 # PART 1 — Start the Segmentation API in Google Colab
 
 Open the notebook:  
-**WSI Segmentation API Server Notebook.ipynb**
+**[Server_Notebook.ipynb](https://github.com/CapstoneCNO/Capstone-2.0_SOURCE_CODE/blob/main/backend/Server_Notebook.ipynb)**
 
 Follow these steps:
 
