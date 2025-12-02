@@ -39,6 +39,7 @@ To summarize, the following APIs were tested:
    *  Validated correct JSON forwarded
    *  Validated return status, animal, slide and maskUrl
    *  Made calls with the right parameters
+
 (These tests treated the Colab-dependent components as a black box, since the demonstration environment and the deployment environment use different pipelines. This allowed the backend logic to be validated without relying on the actual Colab workflow.)
 
 # 4. End-to-End tests
