@@ -403,6 +403,9 @@ Improve robustness for:
 * Partial Colab crashes
 * Mask download failures
 * Inconsistent animal/slide naming
+* _preview.png generation in restore sessions (generates _preview.png but does not detect it unless reloaded)
+* Prompting to select a folder when launching the app would be better than prompting the direct session window
+* Caching
 
 ## 10.7 Quality of Life Improvements
 
@@ -410,13 +413,10 @@ Improve robustness for:
 * Session autosave
 * Faster directory scanning
 * Clearer progress messages
-* Drag-and-drop WSI upload
-* Toggle between *local only* vs *remote mode*
 
 ## 10.8 Architecture for Long-Term Scaling
 
 * Migrate from Colab to persistent GPU backend (GCP or AWS)
-* Add user authentication to all layers
 * Multi-user project handling
 * Asynchronous task queue (Celery/Redis)
 
