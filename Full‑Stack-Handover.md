@@ -413,7 +413,7 @@ Improve robustness for:
 * Session autosave
 * Faster directory scanning
 * Clearer progress messages
-* Each session is independent, so no need to manually clear folders to avoid conflicting slide names
+* Once deployed, each session/model inference should be independent, so no need to manually clear folders to avoid conflicting slide names
 
 ## 10.8 Architecture for Long-Term Scaling
 
