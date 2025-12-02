@@ -231,3 +231,5 @@ Your full system is now connected:
 **React → Flask → Ngrok → Colab → HRSeg WSI Segmentation Pipeline**
 
 Ready for inference, testing, and integration.
+
+Note: Clean your data folder regularly to avoid issues with two animals having the same slides, which in the experimental version, can interfere with the mapping and the pipeline could  fail
