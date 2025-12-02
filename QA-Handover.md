@@ -3,16 +3,16 @@
 This handover document covers the Quality Assurance tests and how they are used through the app.
 This document inclues:
 
-1. Executive Summary
-2. Quick start guide
-3. Test strategy overview
-4. Repository structure in terms of QA
-5. Running test suites
-6. CI/CD workflows
-7. Guidelines for adding or updating tests
-8. Test Data, fixtures and Mocking approches
-9. Common debugging technics
-10. Ownership and contact
+1. [Executive Summary](#Executive-summary)
+2. [Quick start guide](#Quick-start-guide)
+3. [Test strategy overview](#Test-strategy-overview)
+4. [Repository structure in terms of QA](#Repository-structure)
+5. [Running test suites](#Running-the-test-suites-locally)
+6. [CI/CD workflows](#CICD-Workflows)
+7. [Guidelines for adding or updating tests](#Guidelines-for-Adding-or-Updating-Tests)
+8. [Test Data, fixtures and Mocking approches](#test-data-fixtures--mocking)
+9. [Common debugging technics](#Common-Issues-and-Debugging-Techniques)
+10. [Ownership and contact](#Project-Team)
 
 ## Executive summary
 
@@ -29,7 +29,7 @@ The QA setup ensures that changes to the codebase can be made safely without cau
 This is a summary of testing coverage
 
 Area | Tooling | Status 
--- | -- | -- | --
+-- | -- | -- 
 Backend unit/integration + Electron | Pytest | ✅ Active 
 Backend linting & type checking | flake8, mypy | ✅ Active 
 Frontend Jest tests | Jest via npm run test:ci | ✅ Active 
@@ -268,7 +268,7 @@ Behavior:
 * This test validates that the Flask backend responds correctly without requiring Node or Electron.
 
 
-## CI/CD Workflows (GitHub Actions)
+## CI/CD Workflows
 
 The project currently relies on the following workflows:
 
@@ -391,7 +391,7 @@ Any new scripts or changed paths used in tests should be reflected in the releva
 
 Note: When extending tests, additional fixtures should clean up resources (temporary files, processes) to avoid cross-test interference.
 
-## Common Issues & Debugging Techniques
+## Common Issues and Debugging Techniques
 
 * Electron failures in CI
 
@@ -421,9 +421,9 @@ Note: When extending tests, additional fixtures should clean up resources (tempo
 
 | Name | Role | Email |
 |------|------|-------|
-| Alejandra Carolina González González | Project Manager (Lead Developer) | agonz024@uottawa. ca |
+| Alejandra Carolina González González | Project Manager (Lead Developer) | agonz024@uottawa.ca |
 | Nicholas Beaulieu | Model Developer | nbeau066@uottawa.ca |
-| Omar Ouadouha | QA Manager | oouad032@uottawa. ca |
+| Omar Ouadouha | QA Manager | oouad032@uottawa.ca |
 
 ### Customer
 
