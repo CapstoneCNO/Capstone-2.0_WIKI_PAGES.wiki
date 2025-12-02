@@ -417,7 +417,7 @@ Note: When extending tests, additional fixtures should clean up resources (tempo
 
     * flake8 and mypy failures provide line-level indications; fixing these usually resolves CI quickly.
 
-### Project Team
+## Project Team
 
 | Name | Role | Email |
 |------|------|-------|
