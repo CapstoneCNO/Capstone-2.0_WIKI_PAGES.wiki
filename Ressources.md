@@ -16,7 +16,7 @@ A. Babier, B. Zhang, R. Mahmood, K.L. Moore, T.G. Purdie, A.L. McNiven, T.C.Y. C
 [Canva](https://www.canva.com/design/DAGir0I20CA/pUZKwmJ7ZwYmVEBIjIpkWg/edit?utm_content=DAGir0I20CA&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
 
 ## DEMO
-[DEMO](https://drive.google.com/file/d/1LQFJehma8vOQZQVR9W0BTGvbQ_CqLWYd/view?usp=sharing)
+[DEMO](https://drive.google.com/file/d/1dXcuhRgHMOlpHQdZYm9xCysyA9-9GpRa/view?usp=sharing)
 
 ## TAIGA
 [TAIGA](https://tree.taiga.io/project/carogg28-capstone/kanban)
