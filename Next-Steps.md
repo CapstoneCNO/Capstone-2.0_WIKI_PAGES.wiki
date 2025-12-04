@@ -65,9 +65,9 @@ Before deployment:
 * Harden edge-case handling
 
 ## 6. Additional Considerations
+**Usability & UI/UX Refinement:**
+Although the system passes unit, integration, and end-to-end tests—and despite our successful transition to a new project during the Fall Term and fulfillment of the core workflow requirements—the compressed timeline limited our ability to perform iterative usability testing. As a result, several quality-of-life improvements remain outstanding. A dedicated usability review phase will be essential before moving toward a production-ready deployment.
 
--   Data governance requirements
--   User authentication and session control
 -   Integration with ImageJ or metrics workflows
 
 ## 7. Summary of Recommended Next Steps
