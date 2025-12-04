@@ -35,6 +35,10 @@ backend/Server_Notebook.ipynb
 
 Do not delete or rename it without updating the Colab path and local backend constants. Mounting requires your drive having the ´prov-gigapath_HRSeg´´ folder found in the same repo.
 
+The notebook was designed to adapt efficiently to the existing structure of the prov-gigapath_HRSeg’s data folders (such as val_tiled, val_stitched, etc.). It’s important to note that the data directory is also used for training, which introduces additional folders beyond those used in the inference process.
+
+From the application’s perspective, the workflow has been streamlined to focus primarily on val and val_masks. This simplifies the process and ensures the notebook interacts only with the folders relevant to obtaining the segmentations from a new .tif.
+
 ---
 
 # 1. System Architecture (Full Stack)
