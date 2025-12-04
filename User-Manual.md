@@ -13,6 +13,7 @@ The **WSI Plaque Analysis Platform** is a desktop application designed to suppor
 - Save and reload entire project sessions  
 
 This manual explains how to use every stable feature of the application as of 30/11/2025. All the actions can be visualized in the DEMO video: 
+https://github.com/CapstoneCNO/Capstone-2.0_WIKI_PAGES/wiki/Ressources#demo
 
 ---
 
