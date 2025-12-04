@@ -39,6 +39,3 @@ M. Oquab, T. Darcet, T. Moutakanni, H. Vo, M. Szafraniec, V. Khalidov, P. Fernan
 ### [FiLM: Visual Reasoning with a General Conditioning Layer](https://arxiv.org/abs/1709.07871) 
 
 E. Perez, F. Strub, H. de Vries, V. Dumoulin, A. Courville, "[FiLM: Visual Reasoning with a General Conditioning Layer](https://arxiv.org/abs/1709.07871)," Proceedings of the AAAI Conference on Artificial Intelligence, Vol. 32, No. 1, 2018.
-
-### DEMO
-https://drive.google.com/file/d/1dXcuhRgHMOlpHQdZYm9xCysyA9-9GpRa/view?usp=sharing 
