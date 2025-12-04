@@ -74,14 +74,18 @@ Before deployment:
 
 ### Immediate
 
+- Conduct structured usability testing (UX review):
+Add a full usability evaluation cycle to identify UI friction points and generally polish user experience beyond functional correctness.
 -   Select deployment model
 -   Containerize backend and model server
 -   Remove ngrok dependency
+
 
 ### Near-Term
 
 -   Package frontend for distribution
 -   Improve pipeline robustness and QoL features
+
 
 ### Mid-Term
 
@@ -93,3 +97,4 @@ Before deployment:
 -   Production-grade GPU infrastructure
 -   Multi-user support
 -   Automated QA and workflow scaling
+
