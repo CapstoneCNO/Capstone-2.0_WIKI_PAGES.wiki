@@ -369,7 +369,10 @@ The current full‑stack pipeline is stable and fully functional, but several en
 * Persist session-specific directories
 * Support automatic project recovery on restart
 * Clean failed or partial sessions more gracefully
+* Confirm clean all data overrides autosave after image uplaod in newly created projects. 
+* Currently, the application still loads the mock data when it launches. This mock data was originally included to demonstrate the expected user experience before we had enough real training data to achieve better model accuracy. As a result, when the app starts, you will still see the mock entries (for example, "Animal A"). Manual segment creation is no longer supported with the mock data session (due to a changed in naming convention which does not handle spaces in animal's names --this is highlighted below as a future consideration), but the session can be cleared to begin a real workflow.
 
+Once the model is in a satisfactory state, we recommend removing the mock data entirely and having the application launch directly into the session dialog (instead of the current explorer view) so the user can also decide to load an existing project instead of just creating a new one. 
 ## 10.4 ImageJ / Metrics Software Integration
 
 The architecture already supports:
